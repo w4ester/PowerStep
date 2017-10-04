@@ -1,0 +1,14 @@
+Piezoelectric energy harvesting - initial research
+
+Can footsteps generate usable electricity?
+
+Piezo basics:
+- Mechanical stress -> voltage
+- AC output, needs rectification
+- Very low current but decent voltage spikes
+
+Parts to order:
+- 27mm piezo discs (bulk pack)
+- 1N4148 diodes for bridge rectifiers
+- Capacitors for storage
+- Arduino Nano
