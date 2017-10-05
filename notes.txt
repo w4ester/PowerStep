@@ -6,9 +6,15 @@ Piezo basics:
 - Mechanical stress -> voltage
 - AC output, needs rectification
 - Very low current but decent voltage spikes
+- 27mm disc can produce 10-20V open circuit
+- But almost no current (microamps)
 
 Parts to order:
 - 27mm piezo discs (bulk pack)
 - 1N4148 diodes for bridge rectifiers
 - Capacitors for storage
 - Arduino Nano
+- Multimeter leads with clips
+
+Key insight: parallel piezos add CURRENT not voltage
+Need rectifier on each one before combining
