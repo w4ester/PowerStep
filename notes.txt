@@ -1,20 +1,21 @@
-Piezoelectric energy harvesting - initial research
+Piezoelectric energy harvesting - research + test results
 
-Can footsteps generate usable electricity?
+Single piezo test results (27mm disc, finger tap):
+- Light tap:  ADC 80-150  (~0.4-0.7V)
+- Medium tap: ADC 200-400 (~1.0-2.0V)
+- Hard tap:   ADC 500-800 (~2.5-4.0V)
 
-Piezo basics:
-- Mechanical stress -> voltage
-- AC output, needs rectification
-- Very low current but decent voltage spikes
-- 27mm disc can produce 10-20V open circuit
-- But almost no current (microamps)
+The voltage is there but current is basically zero.
+Need to store energy in a capacitor.
 
-Parts to order:
-- 27mm piezo discs (bulk pack)
-- 1N4148 diodes for bridge rectifiers
-- Capacitors for storage
-- Arduino Nano
-- Multimeter leads with clips
+Next steps:
+- Build bridge rectifier for one piezo
+- Test charging a small cap (100uF)
+- Then scale up to multiple piezos
 
-Key insight: parallel piezos add CURRENT not voltage
-Need rectifier on each one before combining
+Parts ordered:
+- 50x 27mm piezo discs
+- 100x 1N4148 diodes
+- Capacitor assortment
+- LTC3588-1 breakout (Adafruit)
+- 5.5V 1F supercapacitor
