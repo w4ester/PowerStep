@@ -4,7 +4,7 @@
  */
 
 const int PIEZO_PIN = A0;
-const int THRESHOLD = 100;
+const int THRESHOLD = 80;
 const unsigned long DEBOUNCE_MS = 300;
 
 unsigned long tapCount = 0;
@@ -23,10 +23,8 @@ void loop() {
     if (raw > THRESHOLD) {
         unsigned long now = millis();
         if (now - lastTap > DEBOUNCE_MS) {
-            // Track peak during this tap
             peakValue = raw;
             delay(5);
-            // Read a few more times to catch the peak
             for (int i = 0; i < 5; i++) {
                 int r = analogRead(PIEZO_PIN);
                 if (r > peakValue) peakValue = r;
