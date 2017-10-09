@@ -5,17 +5,16 @@ Single piezo test results (27mm disc, finger tap):
 - Medium tap: ADC 200-400 (~1.0-2.0V)
 - Hard tap:   ADC 500-800 (~2.5-4.0V)
 
+Rectifier + 100uF cap test:
+- Charged to 1.0V after ~50 taps
+- Charged to 2.5V after ~150 taps
+- Very slow but it works!
+- Cap holds charge well between taps
+
 The voltage is there but current is basically zero.
-Need to store energy in a capacitor.
+Multiple piezos in parallel should help.
 
-Next steps:
-- Build bridge rectifier for one piezo
-- Test charging a small cap (100uF)
-- Then scale up to multiple piezos
+Key learning: energy per tap is tiny but it accumulates.
+Need bigger storage (supercap) and more piezos.
 
-Parts ordered:
-- 50x 27mm piezo discs
-- 100x 1N4148 diodes
-- Capacitor assortment
-- LTC3588-1 breakout (Adafruit)
-- 5.5V 1F supercapacitor
+Next: build a 3-piezo parallel array with rectifiers
