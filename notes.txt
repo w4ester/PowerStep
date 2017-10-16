@@ -1,28 +1,29 @@
 Piezoelectric energy harvesting - research + test results
 
-Single piezo test results (27mm disc, finger tap):
-- Light tap:  ADC 80-150  (~0.4-0.7V)
-- Medium tap: ADC 200-400 (~1.0-2.0V)
-- Hard tap:   ADC 500-800 (~2.5-4.0V)
+LTC3588 TEST RESULTS:
+- With 5 piezos through rectifiers feeding LTC3588
+- Supercap charged from 0 to 0.5V in about 200 steps
+- 0.5V to 1.0V in another 150 steps
+- Gets slower as voltage climbs (expected)
+- LTC3588 PGOOD pin goes high around 3.6V output
+- Much better than raw rectifier output
 
-Rectifier + 100uF cap test:
-- Charged to 1.0V after ~50 taps
-- Charged to 2.5V after ~150 taps
+The LTC3588 makes a HUGE difference. Without it, the
+raw rectified output is spiky and wastes energy through
+the cap's ESR. The LTC3588 smooths everything out and
+delivers a clean trickle charge.
 
-3-piezo parallel test:
-- Charges ~3x faster than single piezo (as expected)
-- Walking on 3 piezos on hard floor gets to 2V in about
-  100 steps
-- Step detection works well on a separate piezo
+Supercap observations:
+- 1F at 5.5V can store 0.5 * 1 * 5.5^2 = 15.125 Joules
+- That's enough for several minutes of BLE broadcasting
+- Charges much slower than a small cap (obvious, 1F is huge)
 
-Real insole will need 8-10 piezos to get useful energy.
+For the classroom demo, maybe use a smaller cap (4700uF)
+so students can see voltage changes in real time.
+Big supercap is better for actual applications.
 
-IMPORTANT discovery: stepping FAST charges faster than
-stepping HARD. Makes sense - piezos spike on impact,
-so more impacts = more spikes = more energy. Cadence
-matters more than force.
-
-LTC3588 breakout arrived. Going to try regulated output next.
-Supercap arrived too - 5.5V 1F, bigger than expected.
-
-Next: hook up LTC3588, test with supercap storage
+PLAN:
+1. Build proper 10-piezo insole
+2. Arduino monitor with LEDs and optional OLED
+3. Energy calculation sketch for classroom competition
+4. Eventually try BLE beacon powered from supercap
