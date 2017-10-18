@@ -1,8 +1,6 @@
 /*
  * PowerStep Energy Monitor - Arduino Nano
  *
- * Reads supercap voltage, detects steps, shows status LEDs
- *
  * Pin Layout:
  *   A0  Supercap voltage (through voltage divider)
  *   A1  Raw piezo tap (for step detection)
@@ -23,21 +21,24 @@ const float VREF = 5.0;
 const int STEP_THRESHOLD = 150;
 const unsigned long STEP_DEBOUNCE = 300;
 
+// Energy estimate: ~1mJ per step from 10 parallel piezos
+const float ENERGY_PER_STEP_MJ = 1.0;
+
 const float VCAP_READY = 4.5;
 const float VCAP_LOW = 1.0;
 
 unsigned long totalSteps = 0;
+float totalEnergyMJ = 0.0;
 unsigned long lastStepTime = 0;
 
 void setup() {
     Serial.begin(9600);
-    Serial.println("PowerStep Monitor v0.2");
+    Serial.println("PowerStep Energy Monitor");
 
     pinMode(LED_HARVEST, OUTPUT);
     pinMode(LED_CHARGE, OUTPUT);
     pinMode(LED_READY, OUTPUT);
 
-    // LED test sweep
     for (int pin = LED_HARVEST; pin <= LED_READY; pin++) {
         digitalWrite(pin, HIGH);
         delay(200);
@@ -54,6 +55,7 @@ void loop() {
         if (now - lastStepTime > STEP_DEBOUNCE) {
             lastStepTime = now;
             totalSteps++;
+            totalEnergyMJ += ENERGY_PER_STEP_MJ;
 
             digitalWrite(LED_HARVEST, HIGH);
             delay(50);
@@ -65,11 +67,22 @@ void loop() {
             Serial.print(piezoRaw);
             Serial.print("  vcap=");
             Serial.print(vcap, 2);
-            Serial.println("V");
+            Serial.print("V  energy=");
+            Serial.print(totalEnergyMJ, 1);
+            Serial.println("mJ");
         }
     }
 
-    // Update status LEDs
+    updateLEDs(vcap);
+    delay(10);
+}
+
+float readVcap() {
+    int raw = analogRead(VCAP_PIN);
+    return (raw / 1023.0) * VREF * VDIVIDER_RATIO;
+}
+
+void updateLEDs(float vcap) {
     if (vcap >= VCAP_READY) {
         digitalWrite(LED_READY, HIGH);
         digitalWrite(LED_CHARGE, LOW);
@@ -80,11 +93,4 @@ void loop() {
         digitalWrite(LED_READY, LOW);
         digitalWrite(LED_CHARGE, LOW);
     }
-
-    delay(10);
-}
-
-float readVcap() {
-    int raw = analogRead(VCAP_PIN);
-    return (raw / 1023.0) * VREF * VDIVIDER_RATIO;
 }
