@@ -21,7 +21,6 @@ const float VREF = 5.0;
 const int STEP_THRESHOLD = 150;
 const unsigned long STEP_DEBOUNCE = 300;
 
-// Energy estimate: ~1mJ per step from 10 parallel piezos
 const float ENERGY_PER_STEP_MJ = 1.0;
 
 const float VCAP_READY = 4.5;
@@ -30,10 +29,12 @@ const float VCAP_LOW = 1.0;
 unsigned long totalSteps = 0;
 float totalEnergyMJ = 0.0;
 unsigned long lastStepTime = 0;
+unsigned long lastPrintTime = 0;
 
 void setup() {
     Serial.begin(9600);
     Serial.println("PowerStep Energy Monitor");
+    Serial.println("========================");
 
     pinMode(LED_HARVEST, OUTPUT);
     pinMode(LED_CHARGE, OUTPUT);
@@ -44,6 +45,9 @@ void setup() {
         delay(200);
         digitalWrite(pin, LOW);
     }
+
+    Serial.println("Walk to generate energy!");
+    Serial.println();
 }
 
 void loop() {
@@ -67,13 +71,18 @@ void loop() {
             Serial.print(piezoRaw);
             Serial.print("  vcap=");
             Serial.print(vcap, 2);
-            Serial.print("V  energy=");
-            Serial.print(totalEnergyMJ, 1);
-            Serial.println("mJ");
+            Serial.println("V");
         }
     }
 
     updateLEDs(vcap);
+
+    // Print summary every 10 seconds
+    if (millis() - lastPrintTime > 10000) {
+        lastPrintTime = millis();
+        printSummary(vcap);
+    }
+
     delay(10);
 }
 
@@ -93,4 +102,27 @@ void updateLEDs(float vcap) {
         digitalWrite(LED_READY, LOW);
         digitalWrite(LED_CHARGE, LOW);
     }
+}
+
+void printSummary(float vcap) {
+    float totalEnergyJ = totalEnergyMJ / 1000.0;
+
+    Serial.println();
+    Serial.println("--- PowerStep Status ---");
+    Serial.print("  Steps:       ");
+    Serial.println(totalSteps);
+    Serial.print("  Energy:      ");
+    Serial.print(totalEnergyMJ, 1);
+    Serial.print(" mJ (");
+    Serial.print(totalEnergyJ, 4);
+    Serial.println(" J)");
+    Serial.print("  Supercap:    ");
+    Serial.print(vcap, 2);
+    Serial.print("V");
+    if (vcap >= VCAP_READY)
+        Serial.println("  [READY]");
+    else
+        Serial.println("  [CHARGING]");
+    Serial.println("------------------------");
+    Serial.println();
 }
