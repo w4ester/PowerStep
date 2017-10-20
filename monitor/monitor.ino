@@ -77,7 +77,6 @@ void loop() {
 
     updateLEDs(vcap);
 
-    // Print summary every 10 seconds
     if (millis() - lastPrintTime > 10000) {
         lastPrintTime = millis();
         printSummary(vcap);
@@ -123,6 +122,13 @@ void printSummary(float vcap) {
         Serial.println("  [READY]");
     else
         Serial.println("  [CHARGING]");
+
+    // Reality check
+    // iPhone 8: 1821 mAh * 3.8V = ~25000 J
+    float progressPct = (totalEnergyJ / 25000.0) * 100.0;
+    Serial.print("  iPhone 8:    ");
+    Serial.print(progressPct, 6);
+    Serial.println("% charged");
     Serial.println("------------------------");
     Serial.println();
 }
