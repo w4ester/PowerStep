@@ -7,6 +7,7 @@
  *   D2  Green LED  (harvesting active)
  *   D3  Yellow LED (capacitor charging)
  *   D4  Red LED    (capacitor full / ready)
+ *   D5  Output toggle switch sense
  */
 
 const int VCAP_PIN = A0;
@@ -14,6 +15,7 @@ const int PIEZO_PIN = A1;
 const int LED_HARVEST = 2;
 const int LED_CHARGE = 3;
 const int LED_READY = 4;
+const int SWITCH_PIN = 5;
 
 const float VDIVIDER_RATIO = 2.0;
 const float VREF = 5.0;
@@ -39,6 +41,7 @@ void setup() {
     pinMode(LED_HARVEST, OUTPUT);
     pinMode(LED_CHARGE, OUTPUT);
     pinMode(LED_READY, OUTPUT);
+    pinMode(SWITCH_PIN, INPUT_PULLUP);
 
     for (int pin = LED_HARVEST; pin <= LED_READY; pin++) {
         digitalWrite(pin, HIGH);
@@ -76,6 +79,11 @@ void loop() {
     }
 
     updateLEDs(vcap);
+
+    // Check output switch
+    if (digitalRead(SWITCH_PIN) == LOW && vcap >= VCAP_READY) {
+        Serial.println("** OUTPUT ACTIVE **");
+    }
 
     if (millis() - lastPrintTime > 10000) {
         lastPrintTime = millis();
@@ -123,8 +131,6 @@ void printSummary(float vcap) {
     else
         Serial.println("  [CHARGING]");
 
-    // Reality check
-    // iPhone 8: 1821 mAh * 3.8V = ~25000 J
     float progressPct = (totalEnergyJ / 25000.0) * 100.0;
     Serial.print("  iPhone 8:    ");
     Serial.print(progressPct, 6);
