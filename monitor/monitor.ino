@@ -1,6 +1,10 @@
 /*
  * PowerStep Energy Monitor - Arduino Nano
  *
+ * Reads voltage from the storage capacitor and detects
+ * steps from the piezo array. Displays harvesting stats
+ * on an I2C OLED and over Serial.
+ *
  * Pin Layout:
  *   A0  Supercap voltage (through voltage divider)
  *   A1  Raw piezo tap (for step detection)
@@ -8,7 +12,15 @@
  *   D3  Yellow LED (capacitor charging)
  *   D4  Red LED    (capacitor full / ready)
  *   D5  Output toggle switch sense
+ *   A4  OLED SDA (I2C)
+ *   A5  OLED SCL (I2C)
  */
+
+#include <Wire.h>
+#include <Adafruit_SSD1306.h>
+
+#define OLED_RESET -1
+Adafruit_SSD1306 display(128, 64, &Wire, OLED_RESET);
 
 const int VCAP_PIN = A0;
 const int PIEZO_PIN = A1;
@@ -32,6 +44,8 @@ unsigned long totalSteps = 0;
 float totalEnergyMJ = 0.0;
 unsigned long lastStepTime = 0;
 unsigned long lastPrintTime = 0;
+unsigned long lastDisplayTime = 0;
+bool oledAvailable = false;
 
 void setup() {
     Serial.begin(9600);
@@ -42,6 +56,22 @@ void setup() {
     pinMode(LED_CHARGE, OUTPUT);
     pinMode(LED_READY, OUTPUT);
     pinMode(SWITCH_PIN, INPUT_PULLUP);
+
+    // Try to init OLED
+    if (display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+        oledAvailable = true;
+        display.clearDisplay();
+        display.setTextSize(1);
+        display.setTextColor(WHITE);
+        display.setCursor(0, 0);
+        display.println("PowerStep");
+        display.println("Energy Monitor");
+        display.println();
+        display.println("Walk to harvest!");
+        display.display();
+    } else {
+        Serial.println("OLED not found - Serial only");
+    }
 
     for (int pin = LED_HARVEST; pin <= LED_READY; pin++) {
         digitalWrite(pin, HIGH);
@@ -80,9 +110,14 @@ void loop() {
 
     updateLEDs(vcap);
 
-    // Check output switch
     if (digitalRead(SWITCH_PIN) == LOW && vcap >= VCAP_READY) {
         Serial.println("** OUTPUT ACTIVE **");
+    }
+
+    // Update OLED every 2 seconds
+    if (millis() - lastDisplayTime > 2000) {
+        lastDisplayTime = millis();
+        updateOLED(vcap);
     }
 
     if (millis() - lastPrintTime > 10000) {
@@ -109,6 +144,37 @@ void updateLEDs(float vcap) {
         digitalWrite(LED_READY, LOW);
         digitalWrite(LED_CHARGE, LOW);
     }
+}
+
+void updateOLED(float vcap) {
+    if (!oledAvailable) return;
+
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setCursor(0, 0);
+
+    display.println("PowerStep");
+    display.println();
+
+    display.print("Steps: ");
+    display.println(totalSteps);
+
+    display.print("Energy: ");
+    display.print(totalEnergyMJ, 1);
+    display.println(" mJ");
+
+    display.print("Vcap:  ");
+    display.print(vcap, 2);
+    display.println("V");
+
+    display.println();
+    if (vcap >= VCAP_READY) {
+        display.println("[READY TO OUTPUT]");
+    } else {
+        display.println("[CHARGING...]");
+    }
+
+    display.display();
 }
 
 void printSummary(float vcap) {
