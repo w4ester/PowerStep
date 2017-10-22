@@ -5,6 +5,10 @@
  * steps from the piezo array. Displays harvesting stats
  * on an I2C OLED and over Serial.
  *
+ * Born from thinking about areas with difficult power
+ * grids, especially rural communities and developing
+ * infrastructure where every bit of energy matters.
+ *
  * Pin Layout:
  *   A0  Supercap voltage (through voltage divider)
  *   A1  Raw piezo tap (for step detection)
@@ -14,6 +18,10 @@
  *   D5  Output toggle switch sense
  *   A4  OLED SDA (I2C)
  *   A5  OLED SCL (I2C)
+ *
+ * Voltage Divider:
+ *   Supercap -> 10K -> A0 -> 10K -> GND
+ *   Halves the voltage so 5.5V reads as ~2.75V
  */
 
 #include <Wire.h>
@@ -57,7 +65,6 @@ void setup() {
     pinMode(LED_READY, OUTPUT);
     pinMode(SWITCH_PIN, INPUT_PULLUP);
 
-    // Try to init OLED
     if (display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
         oledAvailable = true;
         display.clearDisplay();
@@ -114,7 +121,6 @@ void loop() {
         Serial.println("** OUTPUT ACTIVE **");
     }
 
-    // Update OLED every 2 seconds
     if (millis() - lastDisplayTime > 2000) {
         lastDisplayTime = millis();
         updateOLED(vcap);
