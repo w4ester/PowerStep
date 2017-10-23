@@ -1,0 +1,25 @@
+PowerStep Wiring Reference
+==========================
+
+ARDUINO NANO - ENERGY MONITOR
+------------------------------
+
+    Supercap Voltage Divider:
+      Supercap+ --[10K]--+--[10K]-- GND
+                          |
+                          A0
+
+    Raw Piezo Tap:
+      One piezo output (before rectifier) --> A1
+      With 100K pulldown to GND
+
+    LEDs:
+      D2 --> 220ohm --> Green LED  --> GND
+      D3 --> 220ohm --> Yellow LED --> GND
+      D4 --> 220ohm --> Red LED    --> GND
+
+    OLED Display (I2C):
+      A4 --> SDA
+      A5 --> SCL
+      VCC --> 5V
+      GND --> GND
