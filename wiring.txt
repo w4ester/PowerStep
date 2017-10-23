@@ -23,3 +23,19 @@ ARDUINO NANO - ENERGY MONITOR
       A5 --> SCL
       VCC --> 5V
       GND --> GND
+
+    Output Switch:
+      D5 --> switch --> GND
+      (uses INPUT_PULLUP, LOW = switch closed)
+
+COMMON MISTAKES
+----------------
+
+  1. Forgetting the voltage divider
+     5.5V supercap will damage ADC pins.
+
+  2. Piezo polarity
+     Piezos generate AC - need rectifiers.
+
+  3. Ground loops
+     All grounds must connect to same point.
