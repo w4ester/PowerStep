@@ -37,14 +37,19 @@ const int LED_CHARGE = 3;
 const int LED_READY = 4;
 const int SWITCH_PIN = 5;
 
+// Voltage divider ratio (10K/10K = 2:1)
 const float VDIVIDER_RATIO = 2.0;
 const float VREF = 5.0;
 
+// Step detection - raised from 100, was getting false triggers
+// from vibrations when people walked nearby
 const int STEP_THRESHOLD = 150;
 const unsigned long STEP_DEBOUNCE = 300;
 
+// 10 parallel piezos per step ~= 1 millijoule
 const float ENERGY_PER_STEP_MJ = 1.0;
 
+// Supercap thresholds
 const float VCAP_READY = 4.5;
 const float VCAP_LOW = 1.0;
 
@@ -80,6 +85,7 @@ void setup() {
         Serial.println("OLED not found - Serial only");
     }
 
+    // LED sweep
     for (int pin = LED_HARVEST; pin <= LED_READY; pin++) {
         digitalWrite(pin, HIGH);
         delay(200);
@@ -94,6 +100,7 @@ void loop() {
     float vcap = readVcap();
     int piezoRaw = analogRead(PIEZO_PIN);
 
+    // Step detection with debounce
     if (piezoRaw > STEP_THRESHOLD) {
         unsigned long now = millis();
         if (now - lastStepTime > STEP_DEBOUNCE) {
@@ -115,17 +122,21 @@ void loop() {
         }
     }
 
+    // LED status
     updateLEDs(vcap);
 
+    // Check output switch
     if (digitalRead(SWITCH_PIN) == LOW && vcap >= VCAP_READY) {
         Serial.println("** OUTPUT ACTIVE **");
     }
 
+    // Update display every 2 seconds
     if (millis() - lastDisplayTime > 2000) {
         lastDisplayTime = millis();
         updateOLED(vcap);
     }
 
+    // Print summary every 10 seconds
     if (millis() - lastPrintTime > 10000) {
         lastPrintTime = millis();
         printSummary(vcap);
@@ -154,6 +165,8 @@ void updateLEDs(float vcap) {
 
 void updateOLED(float vcap) {
     if (!oledAvailable) return;
+
+    float totalEnergyJ = totalEnergyMJ / 1000.0;
 
     display.clearDisplay();
     display.setTextSize(1);
@@ -203,6 +216,7 @@ void printSummary(float vcap) {
     else
         Serial.println("  [CHARGING]");
 
+    // Reality check
     float progressPct = (totalEnergyJ / 25000.0) * 100.0;
     Serial.print("  iPhone 8:    ");
     Serial.print(progressPct, 6);
