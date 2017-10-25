@@ -1,0 +1,15 @@
+PowerStep Parts List
+====================
+
+PIEZO ARRAY (per insole)
+  10x  27mm Piezoelectric Discs           $0.50 ea   $5.00
+  10x  Bridge Rectifier (DB107)           $0.15 ea   $1.50
+  1x   LTC3588-1 Energy Harvester         $5.50       $5.50
+  1x   Supercapacitor 5.5V 1F             $3.00       $3.00
+
+MONITOR
+  1x   Arduino Nano                        $3.00       $3.00
+  3x   LEDs (green, yellow, red)           $0.10 ea   $0.30
+  3x   220 ohm resistors                  $0.05 ea   $0.15
+  2x   10K resistors (voltage divider)    $0.05 ea   $0.10
+  1x   Mini breadboard                    $1.50       $1.50
