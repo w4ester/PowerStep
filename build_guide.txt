@@ -14,3 +14,18 @@ STEP 3: WIRE THE PIEZOS
 - Each piezo needs a bridge rectifier
 - Wire all rectifier outputs in PARALLEL
 - Use thin wire (28-30 AWG)
+
+STEP 4: ATTACH RECTIFIERS
+- Solder bridge rectifiers to each piezo
+- Route DC bus wires along edge of foam
+
+STEP 5: CONNECT TO LTC3588
+- LTC3588 goes OUTSIDE the shoe
+- Run bus wires out through small hole at heel
+- Connect VIN, GND, VOUT to supercap
+
+STEP 6: ASSEMBLE THE SANDWICH
+1. Hot glue piezos to bottom foam
+2. Route wires neatly
+3. Place cardboard stiffener on top
+4. Hot glue top foam on top of cardboard
