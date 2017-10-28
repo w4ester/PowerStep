@@ -1,0 +1,16 @@
+PowerStep Insole Build Guide
+=============================
+
+STEP 1: CUT THE FOAM
+- Trace shoe insole onto EVA foam
+- Cut TWO pieces (top and bottom)
+
+STEP 2: LAY OUT THE PIEZOS
+- 10 piezos on bottom foam
+- Focus on heel and ball of foot
+- Mark positions with pen
+
+STEP 3: WIRE THE PIEZOS
+- Each piezo needs a bridge rectifier
+- Wire all rectifier outputs in PARALLEL
+- Use thin wire (28-30 AWG)
