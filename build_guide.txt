@@ -29,3 +29,17 @@ STEP 6: ASSEMBLE THE SANDWICH
 2. Route wires neatly
 3. Place cardboard stiffener on top
 4. Hot glue top foam on top of cardboard
+
+STEP 7: TEST
+- Connect multimeter to supercap
+- Press on different areas
+- Should see 0.1-0.5V spikes per press
+- Walk on hard surface for 30 seconds
+- Check if voltage is climbing
+
+STEP 8: INSERT AND WALK
+- Remove original insole
+- Slide PowerStep insole in
+- LTC3588 + supercap mount outside shoe
+- Connect Arduino monitor
+- Walk!
