@@ -1,10 +1,8 @@
 /*
  * PowerStep Efficiency Test - Arduino Nano
  *
- * Measures how much energy is harvested over a
- * fixed time window using E = 0.5 * C * V^2
- *
- * Uses a 4700uF cap for faster measurements
+ * Measures energy harvested in multiple time windows.
+ * Uses E = 0.5 * C * V^2.
  *
  * Pin Layout:
  *   A0  Capacitor voltage (through voltage divider)
@@ -12,24 +10,28 @@
 
 const int CAP_PIN = A0;
 
-// 4700uF in Farads
 const float CAPACITANCE = 0.0047;
 
 const float VDIVIDER_RATIO = 2.0;
 const float VREF = 5.0;
 
-// 10 second test window
 const unsigned long WINDOW_MS = 10000;
+const int NUM_WINDOWS = 3;
 
 float startVoltage = 0.0;
+float totalJoules = 0.0;
+int windowCount = 0;
+bool testRunning = false;
 
 void setup() {
     Serial.begin(9600);
-    Serial.println("PowerStep Efficiency Test");
-    Serial.println("=========================");
+    Serial.println();
+    Serial.println("============================");
+    Serial.println(" PowerStep Efficiency Test");
+    Serial.println("============================");
     Serial.println();
 
-    Serial.println("Stand still... measuring baseline.");
+    Serial.println("Stand still... measuring baseline voltage.");
     delay(2000);
 
     startVoltage = readVoltage();
@@ -37,37 +39,46 @@ void setup() {
     Serial.print(startVoltage, 3);
     Serial.println("V");
     Serial.println();
-    Serial.println("GO! Walk for 10 seconds!");
+    Serial.println("GO! Walk for 30 seconds!");
+    Serial.println();
+
+    testRunning = true;
 }
 
 void loop() {
+    if (!testRunning) {
+        delay(1000);
+        return;
+    }
+
     delay(WINDOW_MS);
 
     float endVoltage = readVoltage();
 
-    // E = 0.5 * C * (V2^2 - V1^2)
     float joules = 0.5 * CAPACITANCE *
         ((endVoltage * endVoltage) - (startVoltage * startVoltage));
 
     if (joules < 0) joules = 0;
 
-    float millijoules = joules * 1000.0;
+    totalJoules += joules;
+    windowCount++;
 
-    Serial.println();
-    Serial.println("RESULTS");
-    Serial.println("-------");
-    Serial.print("Start: ");
+    Serial.print("Window ");
+    Serial.print(windowCount);
+    Serial.print(": ");
     Serial.print(startVoltage, 3);
-    Serial.println("V");
-    Serial.print("End:   ");
+    Serial.print("V -> ");
     Serial.print(endVoltage, 3);
-    Serial.println("V");
-    Serial.print("Energy: ");
-    Serial.print(millijoules, 2);
-    Serial.println(" mJ");
+    Serial.print("V  |  ");
+    Serial.print(joules, 6);
+    Serial.println(" J");
 
-    // Stop after one measurement
-    while (1) { delay(1000); }
+    startVoltage = endVoltage;
+
+    if (windowCount >= NUM_WINDOWS) {
+        testRunning = false;
+        printResults();
+    }
 }
 
 float readVoltage() {
@@ -78,4 +89,25 @@ float readVoltage() {
     }
     float avg = total / 10.0;
     return (avg / 1023.0) * VREF * VDIVIDER_RATIO;
+}
+
+void printResults() {
+    float millijoules = totalJoules * 1000.0;
+
+    Serial.println();
+    Serial.println("================================");
+    Serial.println("  EFFICIENCY TEST RESULTS");
+    Serial.println("================================");
+    Serial.println();
+    Serial.print("  Total Energy:  ");
+    Serial.print(millijoules, 2);
+    Serial.println(" mJ");
+    Serial.println();
+
+    // iPhone reality check
+    float pct = (totalJoules / 25000.0) * 100.0;
+    Serial.print("  iPhone 8 charge: ");
+    Serial.print(pct, 8);
+    Serial.println("%");
+    Serial.println("================================");
 }
