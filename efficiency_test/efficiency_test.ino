@@ -93,6 +93,7 @@ float readVoltage() {
 
 void printResults() {
     float millijoules = totalJoules * 1000.0;
+    float power_mw = millijoules / 30.0;  // 30 seconds total
 
     Serial.println();
     Serial.println("================================");
@@ -102,12 +103,18 @@ void printResults() {
     Serial.print("  Total Energy:  ");
     Serial.print(millijoules, 2);
     Serial.println(" mJ");
+    Serial.print("  Avg Power:     ");
+    Serial.print(power_mw, 2);
+    Serial.println(" mW");
     Serial.println();
 
-    // iPhone reality check
     float pct = (totalJoules / 25000.0) * 100.0;
     Serial.print("  iPhone 8 charge: ");
     Serial.print(pct, 8);
     Serial.println("%");
+    Serial.println();
+    Serial.println("  LESSON: Energy is real work.");
+    Serial.println("  When you earn it with your feet,");
+    Serial.println("  you think twice about wasting it.");
     Serial.println("================================");
 }
