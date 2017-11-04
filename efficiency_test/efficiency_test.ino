@@ -1,8 +1,8 @@
 /*
  * PowerStep Efficiency Test - Arduino Nano
  *
- * Measures energy harvested in multiple time windows.
- * Uses E = 0.5 * C * V^2.
+ * Competition mode! Measures how much energy a walker
+ * harvests in a set time window.
  *
  * Pin Layout:
  *   A0  Capacitor voltage (through voltage divider)
@@ -93,7 +93,7 @@ float readVoltage() {
 
 void printResults() {
     float millijoules = totalJoules * 1000.0;
-    float power_mw = millijoules / 30.0;  // 30 seconds total
+    float power_mw = millijoules / 30.0;
 
     Serial.println();
     Serial.println("================================");
@@ -108,11 +108,32 @@ void printResults() {
     Serial.println(" mW");
     Serial.println();
 
+    // Energy shop - what can you buy?
+    Serial.println("  ENERGY SHOP");
+    Serial.println("  -----------");
+    if (millijoules >= 100) {
+        Serial.println("  [X] 1 minute of video (100 mJ)");
+    } else {
+        Serial.println("  [ ] 1 minute of video (100 mJ)");
+    }
+    if (millijoules >= 10) {
+        Serial.println("  [X] 1 minute of music (10 mJ)");
+    } else {
+        Serial.println("  [ ] 1 minute of music (10 mJ)");
+    }
+    if (millijoules >= 1) {
+        Serial.println("  [X] Send one text (1 mJ)");
+    } else {
+        Serial.println("  [ ] Send one text (1 mJ)");
+    }
+    Serial.println();
+
     float pct = (totalJoules / 25000.0) * 100.0;
     Serial.print("  iPhone 8 charge: ");
     Serial.print(pct, 8);
     Serial.println("%");
     Serial.println();
+
     Serial.println("  LESSON: Energy is real work.");
     Serial.println("  When you earn it with your feet,");
     Serial.println("  you think twice about wasting it.");
