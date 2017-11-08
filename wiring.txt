@@ -39,3 +39,21 @@ COMMON MISTAKES
 
   3. Ground loops
      All grounds must connect to same point.
+
+
+ARDUINO NANO - EFFICIENCY TEST
+-------------------------------
+
+    Uses a separate 4700uF cap for measurement:
+
+      Cap+ --[10K]--+--[10K]-- GND
+                     |
+                     A0
+
+    Piezo array charges the 4700uF cap.
+    Arduino reads voltage before and after walking.
+    E = 0.5 * C * V^2
+
+    OLED (same as monitor):
+      A4 --> SDA
+      A5 --> SCL
