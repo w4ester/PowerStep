@@ -13,3 +13,17 @@ MONITOR
   3x   220 ohm resistors                  $0.05 ea   $0.15
   2x   10K resistors (voltage divider)    $0.05 ea   $0.10
   1x   Mini breadboard                    $1.50       $1.50
+
+OLED DISPLAY (optional)
+  1x   SSD1306 OLED 128x64 (I2C)          $3.00       $3.00
+       0.96" display
+
+EFFICIENCY TEST (per station)
+  1x   Arduino Nano                        $3.00       $3.00
+  1x   4700uF capacitor                   $0.50       $0.50
+  2x   10K resistors                      $0.05 ea   $0.10
+
+COST SUMMARY
+  Basic insole + monitor:        ~$28
+  With OLED display:             ~$31
+  Efficiency test station:       ~$4 extra
