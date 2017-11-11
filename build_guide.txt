@@ -43,3 +43,12 @@ STEP 8: INSERT AND WALK
 - LTC3588 + supercap mount outside shoe
 - Connect Arduino monitor
 - Walk!
+
+DURABILITY NOTES
+-----------------
+- First prototype lasts 2-4 weeks before a wire breaks
+- Most common failure: solder joint fatigue from flexing
+- Fix: use more hot glue for strain relief
+- Use stranded wire, not solid core
+- EVA foam compresses over time
+- Keep electronics dry
