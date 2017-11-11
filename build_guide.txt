@@ -52,3 +52,12 @@ DURABILITY NOTES
 - Use stranded wire, not solid core
 - EVA foam compresses over time
 - Keep electronics dry
+
+CLASSROOM TIPS
+--------------
+- Have students build in pairs
+- Pre-tin all piezo leads before class
+- Test each piezo with multimeter before wiring
+- Build monitor circuit on breadboard first
+- Have extra piezos - students will crack some
+- Efficiency test is great first-day activity
