@@ -1,8 +1,13 @@
 """
 PowerStep Energy Calculator
 
-The "Walking for Watts" math that puts energy
-harvesting in perspective.
+The "Walking for Watts" math that puts energy harvesting
+in perspective. Students calculate how many steps it takes
+to charge their phone, then compare to what a solar panel
+or wall outlet delivers.
+
+The punchline: 25 million steps for an iPhone 8.
+The lesson: energy is real work.
 
 Usage:
     python energy_calc.py
@@ -13,44 +18,58 @@ Usage:
 import argparse
 
 
-ENERGY_PER_STEP_J = 0.001
-IPHONE8_BATTERY_J = 25000.0
-LED_POWER_W = 0.020
-BLE_BEACON_POWER_W = 0.010
-USB_CHARGER_W = 5.0
-SOLAR_PANEL_W = 0.5
-AVG_STEPS_PER_MINUTE = 120
-AVG_STEPS_PER_DAY = 10000
+# Energy constants
+ENERGY_PER_STEP_J = 0.001      # ~1 millijoule from 10 parallel piezos
+IPHONE8_BATTERY_J = 25000.0    # 1821 mAh * 3.8V * 3600 s/hr
+LED_POWER_W = 0.020            # 20mW white LED
+BLE_BEACON_POWER_W = 0.010     # ~10mW BLE broadcast
+USB_CHARGER_W = 5.0            # Typical 5W USB charger
+SOLAR_PANEL_W = 0.5            # Small 0.5W hobby panel
+
+# Walking estimates
+AVG_STEPS_PER_MINUTE = 120     # Normal walking cadence
+AVG_STEPS_PER_DAY = 10000      # WHO recommendation
 
 
 def steps_to_joules(steps):
+    """Convert step count to energy in Joules."""
     return steps * ENERGY_PER_STEP_J
 
 
 def joules_to_steps(joules):
+    """How many steps to harvest this much energy."""
     if ENERGY_PER_STEP_J <= 0:
         return float('inf')
     return joules / ENERGY_PER_STEP_J
 
 
 def walking_time(steps, cadence=AVG_STEPS_PER_MINUTE):
+    """How long to walk this many steps."""
     minutes = steps / cadence
     hours = minutes / 60
     days = hours / 24
-    return {'minutes': minutes, 'hours': hours, 'days': days}
+    return {
+        'minutes': minutes,
+        'hours': hours,
+        'days': days,
+    }
 
 
 def energy_comparison(joules):
+    """Compare harvested energy to common power sources."""
     results = {}
+
     results['usb_seconds'] = joules / USB_CHARGER_W
     results['solar_seconds'] = joules / SOLAR_PANEL_W
     results['led_seconds'] = joules / LED_POWER_W
     results['ble_seconds'] = joules / BLE_BEACON_POWER_W
     results['iphone_pct'] = (joules / IPHONE8_BATTERY_J) * 100.0
+
     return results
 
 
 def print_report(steps):
+    """Print full energy report for given step count."""
     energy_j = steps_to_joules(steps)
     energy_mj = energy_j * 1000
     time = walking_time(steps)
@@ -82,25 +101,41 @@ def print_report(steps):
     iphone_time = walking_time(iphone_steps)
 
     print("  Steps to charge iPhone 8:  {:,.0f}".format(iphone_steps))
-    print("  Walking time needed:       {:.0f} days nonstop".format(iphone_time['days']))
-    print("  At 10K steps/day:          {:.0f} days".format(iphone_steps / AVG_STEPS_PER_DAY))
+    print("  Walking time needed:       {:.0f} days nonstop".format(
+        iphone_time['days']))
+    print("  At 10K steps/day:          {:.0f} days".format(
+        iphone_steps / AVG_STEPS_PER_DAY))
     print()
-    print("  A USB charger does the same work in {:.1f} seconds.".format(comp['usb_seconds']))
-    print("  A small solar panel:       {:.1f} seconds.".format(comp['solar_seconds']))
+    print("  A USB charger does the same work in {:.1f} seconds.".format(
+        comp['usb_seconds']))
+    print("  A small solar panel:       {:.1f} seconds.".format(
+        comp['solar_seconds']))
+    print()
+    print("  LESSON")
+    print("  ------")
+    print("  Energy is real work. When you earn it with your")
+    print("  feet, you think twice about wasting it. The grid")
+    print("  and the sun are incredible - we just take them")
+    print("  for granted.")
     print()
 
+    # Practical use case
     print("  BUT HERE'S WHAT WORKS")
     print("  ---------------------")
     print("  Charging a phone? No.")
     print("  Powering a BLE beacon from walking? YES.")
     ble_steps = joules_to_steps(BLE_BEACON_POWER_W * 3600)
     print("  Steps for 1 hour of BLE:   {:,.0f}".format(ble_steps))
-    print("  That's {:.0f} minutes of walking.".format(walking_time(ble_steps)['minutes']))
+    print("  That's {:.0f} minutes of walking.".format(
+        walking_time(ble_steps)['minutes']))
+    print("  Step tracking without batteries or WiFi.")
+    print("  Real application for places without reliable power.")
     print("=" * 50)
     print()
 
 
 def interactive_mode():
+    """Let students explore different scenarios."""
     print()
     print("WALKING FOR WATTS - Interactive Mode")
     print("====================================")
