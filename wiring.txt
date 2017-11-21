@@ -57,3 +57,21 @@ ARDUINO NANO - EFFICIENCY TEST
     OLED (same as monitor):
       A4 --> SDA
       A5 --> SCL
+
+
+ARDUINO NANO 33 BLE - BEACON
+------------------------------
+
+    Note: Nano 33 BLE uses 3.3V logic, NOT 5V!
+
+    Voltage Divider (adjusted for 3.3V ADC):
+      Supercap+ --[10K]--+--[10K]-- GND
+                          |
+                          A0
+
+    Piezo Tap:
+      Piezo output --> A1
+      With 100K pulldown
+
+    BLE is onboard - no external module needed.
+    Powered from supercap through 3.3V regulator.
