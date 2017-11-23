@@ -1,6 +1,31 @@
 PowerStep Wiring Reference
 ==========================
 
+PIEZO ARRAY -> RECTIFIER -> LTC3588
+------------------------------------
+
+Each piezo disc generates AC voltage on impact.
+Bridge rectifier converts to DC. LTC3588 regulates
+and trickle-charges the supercap.
+
+    Piezo 1 ---|>|---+
+    Piezo 2 ---|>|---+---> LTC3588 VIN
+    Piezo 3 ---|>|---+        |
+    ...                       |
+    Piezo 10---|>|---+     VOUT ---> Supercap 5.5V 1F
+                              |
+                             GND
+
+    |>| = bridge rectifier (4 diodes or DB107 module)
+
+    LTC3588 Connections:
+      VIN   <- rectified piezo output
+      GND   <- common ground
+      VOUT  -> supercap positive
+      D0,D1 -> set output voltage (both HIGH = 3.6V)
+      PGOOD -> optional: tells you when output is regulated
+
+
 ARDUINO NANO - ENERGY MONITOR
 ------------------------------
 
@@ -9,14 +34,17 @@ ARDUINO NANO - ENERGY MONITOR
                           |
                           A0
 
-    Raw Piezo Tap:
+      Divides by 2: 5.5V cap reads as ~2.75V at A0
+      Stays within 5V ADC range
+
+    Raw Piezo Tap (step detection):
       One piezo output (before rectifier) --> A1
       With 100K pulldown to GND
 
     LEDs:
-      D2 --> 220ohm --> Green LED  --> GND
-      D3 --> 220ohm --> Yellow LED --> GND
-      D4 --> 220ohm --> Red LED    --> GND
+      D2 --> 220ohm --> Green LED  --> GND   (harvesting)
+      D3 --> 220ohm --> Yellow LED --> GND   (charging)
+      D4 --> 220ohm --> Red LED    --> GND   (ready)
 
     OLED Display (I2C):
       A4 --> SDA
@@ -27,18 +55,6 @@ ARDUINO NANO - ENERGY MONITOR
     Output Switch:
       D5 --> switch --> GND
       (uses INPUT_PULLUP, LOW = switch closed)
-
-COMMON MISTAKES
-----------------
-
-  1. Forgetting the voltage divider
-     5.5V supercap will damage ADC pins.
-
-  2. Piezo polarity
-     Piezos generate AC - need rectifiers.
-
-  3. Ground loops
-     All grounds must connect to same point.
 
 
 ARDUINO NANO - EFFICIENCY TEST
@@ -53,6 +69,8 @@ ARDUINO NANO - EFFICIENCY TEST
     Piezo array charges the 4700uF cap.
     Arduino reads voltage before and after walking.
     E = 0.5 * C * V^2
+
+    No LEDs needed - output is Serial + OLED.
 
     OLED (same as monitor):
       A4 --> SDA
@@ -75,3 +93,29 @@ ARDUINO NANO 33 BLE - BEACON
 
     BLE is onboard - no external module needed.
     Powered from supercap through 3.3V regulator.
+
+
+COMMON MISTAKES
+----------------
+
+  1. Forgetting the voltage divider
+     5.5V supercap will fry a 3.3V ADC pin.
+     Always divide down.
+
+  2. Piezo polarity
+     Piezos generate AC - that's why we need rectifiers.
+     Don't connect directly to Arduino analog pins
+     without protection.
+
+  3. Ground loops
+     All grounds must connect to the same point.
+     Supercap GND = Arduino GND = LED GND.
+
+  4. Supercap polarity
+     Supercaps ARE polarized. Check markings.
+     Reversing will damage or destroy them.
+
+  5. LTC3588 startup
+     Takes a few seconds of walking to start up.
+     Don't assume it's broken if nothing happens
+     for the first 10 steps.
