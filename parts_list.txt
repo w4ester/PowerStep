@@ -3,27 +3,56 @@ PowerStep Parts List
 
 PIEZO ARRAY (per insole)
   10x  27mm Piezoelectric Discs           $0.50 ea   $5.00
-  10x  Bridge Rectifier (DB107)           $0.15 ea   $1.50
-  1x   LTC3588-1 Energy Harvester         $5.50       $5.50
-  1x   Supercapacitor 5.5V 1F             $3.00       $3.00
+       Standard brass-backed piezos
+       Murata 7BB-27-4L0 or equivalent
 
-MONITOR
+  10x  Bridge Rectifier (DB107)           $0.15 ea   $1.50
+       Or build from 4x 1N4148 diodes each
+
+  1x   LTC3588-1 Energy Harvester         $5.50       $5.50
+       Converts AC piezo output to regulated DC
+       SparkFun or Adafruit breakout boards available
+
+  1x   Supercapacitor 5.5V 1F             $3.00       $3.00
+       Stores harvested energy
+
+  1x   4700uF Electrolytic Capacitor      $0.50       $0.50
+       For efficiency test measurements
+
+INSOLE CONSTRUCTION
+  1x   EVA Foam Sheet (6mm)               $3.00       $3.00
+  1x   Thin cardboard or plastic sheet    $0.00       free
+  --   Hot glue, electrical tape           $0.00       from shop
+  --   Thin hookup wire (28-30 AWG)        $2.00       $2.00
+
+MONITOR (Arduino version)
   1x   Arduino Nano                        $3.00       $3.00
+  1x   SSD1306 OLED 128x64 (I2C)          $3.00       $3.00
   3x   LEDs (green, yellow, red)           $0.10 ea   $0.30
   3x   220 ohm resistors                  $0.05 ea   $0.15
   2x   10K resistors (voltage divider)    $0.05 ea   $0.10
   1x   Mini breadboard                    $1.50       $1.50
 
-OLED DISPLAY (optional)
-  1x   SSD1306 OLED 128x64 (I2C)          $3.00       $3.00
-       0.96" display
+BLE VERSION (optional upgrade)
+  1x   Arduino Nano 33 BLE                 $19.00      $19.00
+       Has onboard BLE, 3.3V logic
+       OR use regular Nano + HM-10 module ($3)
 
 EFFICIENCY TEST (per station)
   1x   Arduino Nano                        $3.00       $3.00
   1x   4700uF capacitor                   $0.50       $0.50
   2x   10K resistors                      $0.05 ea   $0.10
 
+TOOLS NEEDED
+  Soldering iron + solder
+  Wire strippers
+  Hot glue gun
+  Scissors (for EVA foam)
+  Multimeter (for debugging)
+
 COST SUMMARY
   Basic insole + monitor:        ~$28
   With OLED display:             ~$31
+  With BLE beacon:               ~$47 (Nano 33 BLE)
+                                 ~$31 (Nano + HM-10)
   Efficiency test station:       ~$4 extra
