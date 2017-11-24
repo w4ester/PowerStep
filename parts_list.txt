@@ -56,3 +56,10 @@ COST SUMMARY
   With BLE beacon:               ~$47 (Nano 33 BLE)
                                  ~$31 (Nano + HM-10)
   Efficiency test station:       ~$4 extra
+
+ORDERING NOTES
+  Piezos: buy in bulk (50-100), much cheaper per unit
+  Arduino clones: $3 from AliExpress, order 4-6 weeks ahead
+  LTC3588: hardest to find cheap - check Mouser/DigiKey
+  Alternative: skip LTC3588, wire piezos through rectifiers
+  directly to supercap (less efficient but simpler and cheaper)
