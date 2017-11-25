@@ -63,3 +63,8 @@ ORDERING NOTES
   LTC3588: hardest to find cheap - check Mouser/DigiKey
   Alternative: skip LTC3588, wire piezos through rectifiers
   directly to supercap (less efficient but simpler and cheaper)
+
+CLASSROOM SET (10 students)
+  10 insoles + monitors:         ~$310
+  Shared tools:                  ~$50
+  Total:                         ~$360
