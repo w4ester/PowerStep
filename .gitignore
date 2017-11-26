@@ -2,5 +2,18 @@
 *.elf
 *.hex
 *.bin
+*.eep
+*.lst
+*.map
+
+__pycache__/
+*.pyc
+*.pyo
+
+.vscode/
+*.swp
+*.swo
+*~
 
 .DS_Store
+Thumbs.db
