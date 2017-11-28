@@ -1,63 +1,169 @@
 PowerStep Insole Build Guide
 =============================
 
+Total build time: ~2 hours per insole (first time)
+                  ~45 min once you've done a few
+
+OVERVIEW
+--------
+You're building a sandwich:
+
+    +---------------------------+
+    | EVA foam top (foot side)  |  6mm
+    +---------------------------+
+    | Cardboard stiffener       |  1mm
+    +---------------------------+
+    | Piezo array + wiring      |  3mm
+    +---------------------------+
+    | EVA foam bottom           |  6mm
+    +---------------------------+
+
+Total thickness: ~16mm (fits most shoes if you
+remove the original insole)
+
+
 STEP 1: CUT THE FOAM
-- Trace shoe insole onto EVA foam
-- Cut TWO pieces (top and bottom)
+---------------------
+- Trace your shoe's existing insole onto EVA foam
+- Cut TWO identical pieces (top and bottom)
+- Label them L/R if making a pair
+- Tip: cut slightly smaller than the original so
+  it doesn't bunch up at the edges
+
 
 STEP 2: LAY OUT THE PIEZOS
-- 10 piezos on bottom foam
-- Focus on heel and ball of foot
-- Mark positions with pen
+---------------------------
+- Place 10 piezos on the bottom foam piece
+- Focus on high-pressure zones:
+    * 3-4 under the heel
+    * 2-3 under the ball of the foot
+    * 2-3 under the toes
+    * 1 in the arch area
+- Space them so they don't overlap
+- Mark positions with a pen
+
+Heel area (high impact):
+    +-------------------+
+    |     [P] [P]       |
+    |   [P]   [P]       |
+    |                   |
+    |      [P]          |  <-- arch
+    |                   |
+    |   [P]  [P]        |
+    |  [P] [P] [P]      |  <-- ball + toes
+    +-------------------+
+
 
 STEP 3: WIRE THE PIEZOS
-- Each piezo needs a bridge rectifier
-- Wire all rectifier outputs in PARALLEL
-- Use thin wire (28-30 AWG)
+------------------------
+Each piezo needs a bridge rectifier:
+
+    Piezo top lead ----+
+                       |  Bridge Rectifier
+    Piezo bottom lead -+       |
+                            DC out +/-
+
+Wire all rectifier outputs in PARALLEL:
+  - All positive outputs to one bus wire
+  - All negative outputs to another bus wire
+  - This adds up the current from each step
+
+Use thin (28-30 AWG) wire - it needs to flex
+without breaking when you walk.
+
+Solder tips:
+  - Tin the piezo leads first (they're delicate)
+  - Keep solder joints small and flat
+  - Use a dab of hot glue over each joint
+    for strain relief
+
 
 STEP 4: ATTACH RECTIFIERS
+--------------------------
 - Solder bridge rectifiers to each piezo
-- Route DC bus wires along edge of foam
+- If using DB107 modules, they're small enough
+  to sit between piezos
+- If using discrete diodes (1N4148 x 4), solder
+  them in a small cluster near each piezo
+- Route the DC bus wires along the edge of the foam
+
 
 STEP 5: CONNECT TO LTC3588
-- LTC3588 goes OUTSIDE the shoe
-- Run bus wires out through small hole at heel
-- Connect VIN, GND, VOUT to supercap
+---------------------------
+- LTC3588 goes OUTSIDE the shoe (on the ankle
+  or clipped to the shoe tongue)
+- Run the two bus wires out through a small hole
+  at the heel or side of the insole
+- Connect:
+    * Positive bus -> LTC3588 VIN
+    * Negative bus -> LTC3588 GND
+    * VOUT+ -> Supercap +
+    * VOUT- -> Supercap - (and GND)
+- Set D0/D1 pins for desired output voltage
+
 
 STEP 6: ASSEMBLE THE SANDWICH
-1. Hot glue piezos to bottom foam
-2. Route wires neatly
+-------------------------------
+1. Hot glue piezos to bottom foam (brass side down)
+2. Route wires neatly - avoid lumps under foot
 3. Place cardboard stiffener on top
-4. Hot glue top foam on top of cardboard
+4. Hot glue top foam piece on top of cardboard
+5. Let dry completely before testing
+
+Important: the cardboard distributes pressure
+across each piezo. Without it, you only generate
+voltage from piezos directly under your foot bones.
+With it, each step activates more piezos.
+
 
 STEP 7: TEST
-- Connect multimeter to supercap
-- Press on different areas
-- Should see 0.1-0.5V spikes per press
-- Walk on hard surface for 30 seconds
-- Check if voltage is climbing
+-------------
+Before putting in your shoe:
+1. Connect multimeter to supercap terminals
+2. Press firmly on different areas of the insole
+3. You should see small voltage spikes (0.1-0.5V per press)
+4. Walk on it on a hard surface for 30 seconds
+5. Check if supercap voltage is climbing
+
+If nothing happens:
+  - Check all solder joints with multimeter continuity
+  - Make sure rectifier polarity is correct
+  - Try pressing directly on individual piezos
+  - Check that LTC3588 VIN is getting voltage
+
 
 STEP 8: INSERT AND WALK
-- Remove original insole
-- Slide PowerStep insole in
-- LTC3588 + supercap mount outside shoe
-- Connect Arduino monitor
-- Walk!
+-------------------------
+1. Remove original shoe insole
+2. Slide PowerStep insole in (wires exit at heel)
+3. LTC3588 + supercap mount to outside of shoe
+   (ankle strap, velcro on shoe tongue, etc.)
+4. Connect Arduino monitor for data logging
+5. Walk!
+
 
 DURABILITY NOTES
 -----------------
-- First prototype lasts 2-4 weeks before a wire breaks
-- Most common failure: solder joint fatigue from flexing
-- Fix: use more hot glue for strain relief
-- Use stranded wire, not solid core
-- EVA foam compresses over time
-- Keep electronics dry
+- First prototype will probably last 2-4 weeks
+  of regular use before a wire breaks
+- Most common failure: solder joint fatigue from
+  repeated flexing
+- Fix: use more hot glue for strain relief, use
+  stranded wire (not solid core)
+- EVA foam compresses over time - replace monthly
+  for best output
+- Keep electronics dry (socks help, or wrap in
+  a small plastic bag)
+
 
 CLASSROOM TIPS
 --------------
-- Have students build in pairs
-- Pre-tin all piezo leads before class
-- Test each piezo with multimeter before wiring
-- Build monitor circuit on breadboard first
-- Have extra piezos - students will crack some
-- Efficiency test is great first-day activity
+- Have students build in pairs - one holds, one solders
+- Pre-tin all piezo leads before class to save time
+- Test each piezo with a multimeter before wiring
+  (tap it - you should see a voltage spike)
+- Build the monitor circuit on a breadboard first,
+  verify it works, then connect to the insole
+- Have a few extra piezos - students will crack some
+- The efficiency test is a great first-day activity
+  while insoles are being built
