@@ -41,11 +41,11 @@ const int SWITCH_PIN = 5;
 const float VDIVIDER_RATIO = 2.0;
 const float VREF = 5.0;
 
-// Step detection - raised from 100, was getting false triggers
-// from vibrations when people walked nearby
+// Step detection
 const int STEP_THRESHOLD = 150;
 const unsigned long STEP_DEBOUNCE = 300;
 
+// Energy estimates
 // 10 parallel piezos per step ~= 1 millijoule
 const float ENERGY_PER_STEP_MJ = 1.0;
 
@@ -70,6 +70,7 @@ void setup() {
     pinMode(LED_READY, OUTPUT);
     pinMode(SWITCH_PIN, INPUT_PULLUP);
 
+    // Try to init OLED
     if (display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
         oledAvailable = true;
         display.clearDisplay();
