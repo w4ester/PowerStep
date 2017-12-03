@@ -1,22 +1,21 @@
-Piezoelectric energy harvesting - research + test results
+PowerStep Development Notes
+============================
 
-COMPETITION RESULTS (first classroom test):
-- 12 students walked for 30 seconds each
-- Energy ranged from 0.5 mJ to 3.2 mJ
-- Winner: student who walked with quick light steps
-- Slowest: student who stomped hard but slow
-- This confirms: cadence > force for piezo harvesting
+Classroom testing (Dec 2017):
+- Some students with very fast cadence were getting
+  double-counted steps because 300ms debounce wasn't
+  enough when stepping at 160+ bpm
+- Tried 400ms but it missed real steps for normal walkers
+- Keeping 300ms - the double counts are rare and the
+  competition still works fine
 
-Students immediately understood WHY when I explained
-that piezos generate a spike on EVERY impact. More
-impacts = more spikes = more energy, regardless of
-how hard each impact is.
+Energy Shop feedback:
+- Students want more items to buy
+- Suggested: "charge a smartwatch for 1 second"
+- Keeping it simple for now - 3 items is enough to
+  make the point
 
-The Energy Shop was a hit. Everyone could send a text
-but nobody could play a full video. Makes the point
-about energy being real work.
-
-TODO:
-- Add OLED support to efficiency test
-- Make the competition easier to run back-to-back
-- Think about what else we can power with this energy
+BLE beacon:
+- Works great on the bench with USB power
+- Haven't tested running purely from supercap yet
+- Need the Nano 33 BLE to arrive (backordered)
