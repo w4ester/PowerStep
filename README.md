@@ -1,20 +1,45 @@
 # PowerStep
 
-Piezoelectric energy harvesting from walking.
+Piezoelectric energy harvesting from walking. Built this in 2017-2018 to explore whether footsteps could generate useful amounts of electricity.
 
 ## What It Does
 
-An insole packed with 10 piezoelectric discs converts footstep energy into electricity. A bridge rectifier array feeds into an LTC3588 energy harvesting chip, which trickle-charges a supercapacitor.
+An insole packed with 10 piezoelectric discs converts the mechanical energy of each footstep into electrical energy. A bridge rectifier array feeds into an LTC3588 energy harvesting chip, which trickle-charges a supercapacitor.
 
-## The Math
+The Arduino-based monitor tracks voltage, counts steps, estimates harvested energy, and displays everything on a small OLED screen.
 
-Each step generates roughly 1 millijoule. An iPhone 8 battery holds about 25,000 Joules. That means 25 million steps to charge a phone.
+## The Honest Math
+
+The numbers are humbling. Each step from 10 parallel piezos generates roughly 1 millijoule. An iPhone 8 battery holds about 25,000 Joules. That means:
+
+- **25,000,000 steps** to fully charge an iPhone 8
+- At 10,000 steps/day, that's **6.8 years of walking**
+- A wall charger does the same job in about 2 hours
+
+This is the whole point of the project. Energy is real work. When you earn it with your feet, you start to appreciate what the grid does for you.
+
+## What Actually Works
+
+Charging a phone is basically impossible. But there are things that piezo harvesting CAN power:
+
+- **BLE beacons** (~10mW) - Step tracking without batteries
+- **Small LEDs** (~20mW) - Shoe lights, safety indicators
+- **Low-power sensors** - Temperature, humidity logging
 
 ## Project Structure
 
 ```
 monitor/           Arduino Nano energy monitor
+  monitor.ino      Step counting, voltage tracking, OLED display
+
 efficiency_test/   Competition mode
+  efficiency_test.ino   30-second harvest test with Energy Shop
+
 ble_beacon/        BLE step counter beacon
-energy_calc.py     Walking for Watts calculator
+  ble_beacon.ino   Broadcasts step count over Bluetooth Low Energy
+
+energy_calc.py     Walking for Watts calculator (Python)
+parts_list.txt     Components and costs
+wiring.txt         Pin layouts and circuit connections
+build_guide.txt    Step-by-step insole construction
 ```
