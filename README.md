@@ -56,3 +56,22 @@ Students then "spend" their harvested energy in the Energy Shop:
 - 100 mJ buys one minute of video
 
 Makes the connection between physical effort and the digital services we use without thinking about it.
+
+## Hardware
+
+- Arduino Nano (monitor + efficiency test)
+- Arduino Nano 33 BLE (beacon version)
+- 10x 27mm piezoelectric discs per insole
+- 10x bridge rectifiers (DB107 or discrete 1N4148)
+- LTC3588-1 energy harvesting IC
+- 5.5V 1F supercapacitor
+- SSD1306 128x64 OLED display (I2C)
+- EVA foam, thin cardboard, hookup wire
+
+Total cost per insole + monitor: ~$28-31
+
+## Motivation
+
+Started thinking about this in the context of areas with difficult power infrastructure - rural communities, developing regions, places where even small amounts of harvested energy could be meaningful for low-power applications like environmental sensors or health monitors.
+
+The educational angle grew naturally. Kids immediately understand "walk to make electricity" and the reality check ("it takes HOW many steps?!") leads to genuine conversations about energy, infrastructure, and what we take for granted.
