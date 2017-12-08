@@ -43,3 +43,16 @@ parts_list.txt     Components and costs
 wiring.txt         Pin layouts and circuit connections
 build_guide.txt    Step-by-step insole construction
 ```
+
+## The Competition
+
+The most fun part was the efficiency tracker. Students compete to see who has the "most powerful walk" over a 30-second window.
+
+The physics formula `E = 0.5 * C * V^2` measures real Joules harvested into a capacitor. Turns out cadence beats force every time - light fast steps harvest more than heavy slow ones because piezos generate a voltage spike on every impact, regardless of how hard you stomp.
+
+Students then "spend" their harvested energy in the Energy Shop:
+- 1 mJ buys one text message
+- 10 mJ buys one minute of music
+- 100 mJ buys one minute of video
+
+Makes the connection between physical effort and the digital services we use without thinking about it.
