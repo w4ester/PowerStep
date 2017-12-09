@@ -75,3 +75,13 @@ Total cost per insole + monitor: ~$28-31
 Started thinking about this in the context of areas with difficult power infrastructure - rural communities, developing regions, places where even small amounts of harvested energy could be meaningful for low-power applications like environmental sensors or health monitors.
 
 The educational angle grew naturally. Kids immediately understand "walk to make electricity" and the reality check ("it takes HOW many steps?!") leads to genuine conversations about energy, infrastructure, and what we take for granted.
+
+## Lessons Learned
+
+1. Piezo energy harvesting at the insole scale is real but tiny
+2. The LTC3588 makes a huge difference vs. raw rectifier output
+3. Supercaps are better than batteries for this application (infinite charge cycles, no degradation)
+4. Students consistently discover cadence > force on their own
+5. The iPhone comparison is the most effective teaching moment
+6. Building the insole is a great hands-on electronics project
+7. BLE beacons are the realistic application, not phone charging
