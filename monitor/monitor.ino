@@ -42,7 +42,7 @@ const float VDIVIDER_RATIO = 2.0;
 const float VREF = 5.0;
 
 // Step detection
-const int STEP_THRESHOLD = 120;
+const int STEP_THRESHOLD = 150;
 const unsigned long STEP_DEBOUNCE = 300;
 
 // Energy estimates
