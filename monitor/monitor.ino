@@ -43,7 +43,7 @@ const float VREF = 5.0;
 
 // Step detection
 const int STEP_THRESHOLD = 150;
-const unsigned long STEP_DEBOUNCE = 250;
+const unsigned long STEP_DEBOUNCE = 300;
 
 // Energy estimates
 // 10 parallel piezos per step ~= 1 millijoule
