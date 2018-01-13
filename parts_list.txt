@@ -20,6 +20,7 @@ PIEZO ARRAY (per insole)
 
   1x   4700uF Electrolytic Capacitor      $0.50       $0.50
        For efficiency test measurements
+       Lower value charges faster for classroom demos
 
 INSOLE CONSTRUCTION
   1x   EVA Foam Sheet (6mm)               $3.00       $3.00
