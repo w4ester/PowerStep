@@ -16,6 +16,7 @@ PIEZO ARRAY (per insole)
 
   1x   Supercapacitor 5.5V 1F             $3.00       $3.00
        Stores harvested energy
+       5.5V rating matches LTC3588 output
 
   1x   4700uF Electrolytic Capacitor      $0.50       $0.50
        For efficiency test measurements
