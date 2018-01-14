@@ -35,6 +35,7 @@ MONITOR (Arduino version)
   3x   220 ohm resistors                  $0.05 ea   $0.15
   2x   10K resistors (voltage divider)    $0.05 ea   $0.10
   1x   Mini breadboard                    $1.50       $1.50
+  --   Jumper wires                        $0.00       from kit
 
 BLE VERSION (optional upgrade)
   1x   Arduino Nano 33 BLE                 $19.00      $19.00
