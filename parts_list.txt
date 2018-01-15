@@ -5,6 +5,7 @@ PIEZO ARRAY (per insole)
   10x  27mm Piezoelectric Discs           $0.50 ea   $5.00
        Standard brass-backed piezos
        Murata 7BB-27-4L0 or equivalent
+       Murata 7BB-27-4L0 or equivalent
 
   10x  Bridge Rectifier (DB107)           $0.15 ea   $1.50
        Or build from 4x 1N4148 diodes each
