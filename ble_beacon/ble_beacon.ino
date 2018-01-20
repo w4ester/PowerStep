@@ -44,7 +44,7 @@ const float VDIVIDER_RATIO = 2.0;
 const float VREF = 3.3;  // Nano 33 BLE uses 3.3V
 
 const int STEP_THRESHOLD = 150;
-const unsigned long STEP_DEBOUNCE = 250;
+const unsigned long STEP_DEBOUNCE = 300;
 
 unsigned long totalSteps = 0;
 unsigned long lastStepTime = 0;
