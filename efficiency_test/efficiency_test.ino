@@ -36,7 +36,7 @@ const float VREF = 5.0;
 
 // Test configuration
 const unsigned long WINDOW_MS = 10000;  // 10-second measurement windows
-const int NUM_WINDOWS = 5;              // 30 seconds total
+const int NUM_WINDOWS = 3;              // 30 seconds total
 
 float startVoltage = 0.0;
 float totalJoules = 0.0;
