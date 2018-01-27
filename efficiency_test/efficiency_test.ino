@@ -35,7 +35,7 @@ const float VDIVIDER_RATIO = 2.0;
 const float VREF = 5.0;
 
 // Test configuration
-const unsigned long WINDOW_MS = 15000;  // 10-second measurement windows
+const unsigned long WINDOW_MS = 10000;  // 10-second measurement windows
 const int NUM_WINDOWS = 3;              // 30 seconds total
 
 float startVoltage = 0.0;
