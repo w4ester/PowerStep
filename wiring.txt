@@ -119,3 +119,8 @@ COMMON MISTAKES
      Takes a few seconds of walking to start up.
      Don't assume it's broken if nothing happens
      for the first 10 steps.
+
+  5. LTC3588 startup
+     Takes a few seconds of walking to start up.
+     Don't assume it's broken if nothing happens
+     for the first 10 steps.
