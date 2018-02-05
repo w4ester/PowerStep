@@ -43,7 +43,7 @@ const int PIEZO_PIN = A1;
 const float VDIVIDER_RATIO = 2.0;
 const float VREF = 3.3;  // Nano 33 BLE uses 3.3V
 
-const int STEP_THRESHOLD = 150;
+const int STEP_THRESHOLD = 130;
 const unsigned long STEP_DEBOUNCE = 300;
 
 unsigned long totalSteps = 0;
