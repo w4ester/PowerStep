@@ -132,7 +132,7 @@ void loop() {
     }
 
     // Update display every 2 seconds
-    if (millis() - lastDisplayTime > 1500) {
+    if (millis() - lastDisplayTime > 2000) {
         lastDisplayTime = millis();
         updateOLED(vcap);
     }
