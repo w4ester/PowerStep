@@ -29,7 +29,7 @@ Adafruit_SSD1306 display(128, 64, &Wire, OLED_RESET);
 const int CAP_PIN = A0;
 
 // 4700uF in Farads
-const float CAPACITANCE = 0.001;
+const float CAPACITANCE = 0.0047;
 
 const float VDIVIDER_RATIO = 2.0;
 const float VREF = 5.0;
