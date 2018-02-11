@@ -18,3 +18,16 @@ but it would be interesting data.
 Energy Shop is still the highlight. Every single student
 tried to calculate how long they'd need to walk to
 watch a YouTube video. Answer: a very long time.
+
+Capacitor size experiments:
+- 100uF:  Way too small, voltage maxes out immediately
+- 1000uF: Too volatile, readings jump around
+- 4700uF: Sweet spot for 30-second tests
+- 10000uF: Too slow, students can't see changes
+
+Also tested different piezo configurations:
+- 5 piezos: noticeable but slow
+- 10 piezos: good balance
+- 15 piezos: diminishing returns, hard to fit in insole
+
+Sticking with 10 piezos and 4700uF cap.
