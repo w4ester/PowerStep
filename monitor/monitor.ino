@@ -46,7 +46,6 @@ const int STEP_THRESHOLD = 150;
 const unsigned long STEP_DEBOUNCE = 300;
 
 // Energy estimates
-// Cadence beats force - more steps = more spikes = more energy// 10 parallel piezos per step ~= 1 millijoule
 const float ENERGY_PER_STEP_MJ = 1.0;
 
 // Supercap thresholds
