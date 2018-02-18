@@ -122,7 +122,6 @@ void loop() {
         }
     }
 
-    // Cadence matters more than force for energy harvesting    // Save power - don't spin at full speed
     delay(10);
 }
 
