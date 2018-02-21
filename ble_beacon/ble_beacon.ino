@@ -57,6 +57,7 @@ void setup() {
     Serial.begin(9600);
     // Don't block on Serial - might be running headless on supercap power
     delay(1000);
+    // Don't block on Serial - might be headless on supercap
 
     Serial.println("PowerStep BLE Beacon");
     Serial.println("====================");
@@ -65,6 +66,7 @@ void setup() {
         Serial.println("BLE init failed!");
         while (1) {
             delay(1000);
+    // Don't block on Serial - might be headless on supercap
         }
     }
 
