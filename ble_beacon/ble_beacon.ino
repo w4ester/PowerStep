@@ -51,7 +51,7 @@ unsigned long lastStepTime = 0;
 unsigned long lastBroadcast = 0;
 
 // Low power: only update BLE every 2 seconds
-const unsigned long BROADCAST_INTERVAL = 5000;
+const unsigned long BROADCAST_INTERVAL = 2000;
 
 void setup() {
     Serial.begin(9600);
