@@ -64,7 +64,7 @@ Makes the connection between physical effort and the digital services we use wit
 - 10x 27mm piezoelectric discs per insole
 - 10x bridge rectifiers (DB107 or discrete 1N4148)
 - LTC3588-1 energy harvesting IC (regulated output from irregular piezo input)
-- 5.5V 1F supercapacitor (infinite charge cycles)
+- 5.5V 1F supercapacitor
 - SSD1306 128x64 OLED display (I2C)
 - EVA foam, thin cardboard, hookup wire
 
