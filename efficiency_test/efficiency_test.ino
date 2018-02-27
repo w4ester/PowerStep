@@ -125,11 +125,11 @@ void loop() {
 float readVoltage() {
     // Average 10 readings for stability
     long total = 0;
-    for (int i = 0; i < 20; i++) {
+    for (int i = 0; i < 10; i++) {
         total += analogRead(CAP_PIN);
         delay(10);
     }
-    float avg = total / 20.0;
+    float avg = total / 10.0;
     return (avg / 1023.0) * VREF * VDIVIDER_RATIO;
 }
 
