@@ -225,5 +225,3 @@ void printSummary(float vcap) {
     Serial.println();
 }
 
-// Future: add voltage bar graph to OLED display
-// Would need to track voltage history in a circular buffer
