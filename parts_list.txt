@@ -41,7 +41,7 @@ MONITOR (Arduino version)
 BLE VERSION (optional upgrade)
   1x   Arduino Nano 33 BLE                 $19.00      $19.00
        Has onboard BLE, 3.3V logic
-       OR use regular Nano + HM-10 BLE module (~$3)
+       OR use regular Nano + HM-10 module ($3)
 
 EFFICIENCY TEST (per station)
   1x   Arduino Nano                        $3.00       $3.00
