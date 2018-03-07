@@ -73,6 +73,8 @@ ARDUINO NANO - EFFICIENCY TEST
 
     No LEDs needed - output is Serial + OLED.
 
+    No LEDs needed - output is Serial + OLED.
+
     OLED (same as monitor):
       A4 --> SDA
       A5 --> SCL
