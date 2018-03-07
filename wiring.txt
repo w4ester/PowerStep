@@ -36,6 +36,7 @@ ARDUINO NANO - ENERGY MONITOR
 
       Divides by 2: 5.5V cap reads as ~2.75V at A0
       Stays within 5V ADC range
+      Stays within 5V ADC range
 
     Raw Piezo Tap (step detection):
       One piezo output (before rectifier) --> A1
