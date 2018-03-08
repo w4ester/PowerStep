@@ -146,6 +146,7 @@ void loop() {
     delay(10);
 }
 
+// Average not needed here - single read is fine for status
 float readVcap() {
     int raw = analogRead(VCAP_PIN);
     return (raw / 1023.0) * VREF * VDIVIDER_RATIO;
