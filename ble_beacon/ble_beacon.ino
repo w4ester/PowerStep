@@ -68,7 +68,7 @@ void setup() {
         }
     }
 
-    BLE.setLocalName("PowerStep");
+    BLE.setLocalName("PowerStep-v1");
     BLE.setAdvertisedService(stepService);
 
     stepService.addCharacteristic(stepCountChar);
