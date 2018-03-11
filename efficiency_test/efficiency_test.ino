@@ -178,7 +178,7 @@ void printResults() {
     Serial.println("%");
     Serial.println();
 
-    Serial.println("  LESSON: Energy is real work.");
+    Serial.println();    Serial.println("  LESSON: Energy is real work.");
     Serial.println("  When you earn it with your feet,");
     Serial.println("  you think twice about wasting it.");
     Serial.println("================================");
