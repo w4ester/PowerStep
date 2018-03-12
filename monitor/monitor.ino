@@ -112,7 +112,7 @@ void loop() {
             delay(50);
             digitalWrite(LED_HARVEST, LOW);
 
-            Serial.print(millis()); Serial.print("ms  STEP #");
+            Serial.print("STEP #");
             Serial.print(totalSteps);
             Serial.print("  piezo=");
             Serial.print(piezoRaw);
