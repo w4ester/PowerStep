@@ -117,7 +117,7 @@ void loop() {
             Serial.print("  piezo=");
             Serial.print(piezoRaw);
             Serial.print("  vcap=");
-            Serial.print(vcap, 2);
+            Serial.print(vcap, 3);
             Serial.println("V");
         }
     }
@@ -209,7 +209,7 @@ void printSummary(float vcap) {
     Serial.print(totalEnergyJ, 4);
     Serial.println(" J)");
     Serial.print("  Supercap:    ");
-    Serial.print(vcap, 2);
+    Serial.print(vcap, 3);
     Serial.print("V");
     if (vcap >= VCAP_READY)
         Serial.println("  [READY]");
