@@ -138,7 +138,7 @@ void loop() {
     }
 
     // Print summary every 10 seconds
-    if (millis() - lastPrintTime > 15000) {
+    if (millis() - lastPrintTime > 10000) {
         lastPrintTime = millis();
         printSummary(vcap);
     }
