@@ -120,6 +120,7 @@ void loop() {
             Serial.print("  vcap=");
             Serial.print(vcap, 2);
             Serial.println("V");
+            // TODO: add steps per minute
         }
     }
 
