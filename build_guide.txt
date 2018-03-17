@@ -41,6 +41,7 @@ STEP 2: LAY OUT THE PIEZOS
     * 1 in the arch area
 - Space them so they don't overlap
 - Mark positions with a pen
+- Mark positions with a pen
 
 Heel area (high impact):
     +-------------------+
