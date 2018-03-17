@@ -53,7 +53,7 @@ efficiency_test/   Competition mode
 ble_beacon/        BLE step counter beacon
   ble_beacon.ino   Broadcasts step count over Bluetooth Low Energy
 
-energy_calc.py     Walking for Watts calculator (Python)
+energy_calc.py     Walking for Watts calculator (Python 2.7+)
 parts_list.txt     Components and costs
 wiring.txt         Pin layouts and circuit connections
 build_guide.txt    Step-by-step insole construction
