@@ -225,3 +225,4 @@ void printSummary(float vcap) {
     Serial.println("------------------------");
     Serial.println();
 }
+// Voltage bar display experiment
