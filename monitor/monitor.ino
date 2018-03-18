@@ -91,7 +91,6 @@ void setup() {
         delay(200);
         digitalWrite(pin, LOW);
     }
-
     Serial.println("Walk to generate energy!");
     Serial.println();
 }
@@ -224,4 +223,3 @@ void printSummary(float vcap) {
     Serial.println("------------------------");
     Serial.println();
 }
-
