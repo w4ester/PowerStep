@@ -39,7 +39,7 @@ ARDUINO NANO - ENERGY MONITOR
 
     Raw Piezo Tap (step detection):
       One piezo output (before rectifier) --> A1
-      With 100K pulldown to GND
+      With 100K pulldown to GND (important for noise reduction)
 
     LEDs:
       D2 --> 220ohm --> Green LED  --> GND   (harvesting)
