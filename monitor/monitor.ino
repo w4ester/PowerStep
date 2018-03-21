@@ -110,7 +110,7 @@ void loop() {
             totalEnergyMJ += ENERGY_PER_STEP_MJ;
 
             digitalWrite(LED_HARVEST, HIGH);
-            delay(75);
+            delay(50);
             digitalWrite(LED_HARVEST, LOW);
 
             Serial.print("STEP #");
