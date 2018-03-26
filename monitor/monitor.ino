@@ -46,6 +46,7 @@ const int STEP_THRESHOLD = 150;
 const unsigned long STEP_DEBOUNCE = 300;
 
 // Energy estimates
+// 10 parallel piezos per step ~= 1 millijoule
 const float ENERGY_PER_STEP_MJ = 1.0;
 
 // Supercap thresholds
@@ -91,6 +92,7 @@ void setup() {
         delay(200);
         digitalWrite(pin, LOW);
     }
+
     Serial.println("Walk to generate energy!");
     Serial.println();
 }

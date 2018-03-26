@@ -122,6 +122,7 @@ void loop() {
         }
     }
 
+    // Save power - don't spin at full speed
     delay(10);
 }
 

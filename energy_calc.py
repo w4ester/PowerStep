@@ -59,10 +59,17 @@ def energy_comparison(joules):
     """Compare harvested energy to common power sources."""
     results = {}
 
+    # How long would a USB charger take to deliver this much energy?
     results['usb_seconds'] = joules / USB_CHARGER_W
+
+    # How long for a small solar panel?
     results['solar_seconds'] = joules / SOLAR_PANEL_W
+
+    # What can this energy actually power?
     results['led_seconds'] = joules / LED_POWER_W
     results['ble_seconds'] = joules / BLE_BEACON_POWER_W
+
+    # iPhone charge percentage
     results['iphone_pct'] = (joules / IPHONE8_BATTERY_J) * 100.0
 
     return results
@@ -124,7 +131,7 @@ def print_report(steps):
     print("  ---------------------")
     print("  Charging a phone? No.")
     print("  Powering a BLE beacon from walking? YES.")
-    ble_steps = joules_to_steps(BLE_BEACON_POWER_W * 3600)
+    ble_steps = joules_to_steps(BLE_BEACON_POWER_W * 3600)  # 1 hour of BLE
     print("  Steps for 1 hour of BLE:   {:,.0f}".format(ble_steps))
     print("  That's {:.0f} minutes of walking.".format(
         walking_time(ble_steps)['minutes']))
@@ -179,6 +186,7 @@ def main():
     elif args.steps is not None:
         print_report(args.steps)
     else:
+        # Default: show report for a typical walking session
         print_report(1000)
 
 

@@ -36,7 +36,6 @@ ARDUINO NANO - ENERGY MONITOR
 
       Divides by 2: 5.5V cap reads as ~2.75V at A0
       Stays within 5V ADC range
-      Stays within 5V ADC range
 
     Raw Piezo Tap (step detection):
       One piezo output (before rectifier) --> A1
@@ -70,8 +69,6 @@ ARDUINO NANO - EFFICIENCY TEST
     Piezo array charges the 4700uF cap.
     Arduino reads voltage before and after walking.
     E = 0.5 * C * V^2
-
-    No LEDs needed - output is Serial + OLED.
 
     No LEDs needed - output is Serial + OLED.
 
@@ -117,11 +114,6 @@ COMMON MISTAKES
   4. Supercap polarity
      Supercaps ARE polarized. Check markings.
      Reversing will damage or destroy them.
-
-  5. LTC3588 startup
-     Takes a few seconds of walking to start up.
-     Don't assume it's broken if nothing happens
-     for the first 10 steps.
 
   5. LTC3588 startup
      Takes a few seconds of walking to start up.

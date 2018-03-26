@@ -5,7 +5,6 @@ PIEZO ARRAY (per insole)
   10x  27mm Piezoelectric Discs           $0.50 ea   $5.00
        Standard brass-backed piezos
        Murata 7BB-27-4L0 or equivalent
-       Murata 7BB-27-4L0 or equivalent
 
   10x  Bridge Rectifier (DB107)           $0.15 ea   $1.50
        Or build from 4x 1N4148 diodes each
@@ -25,13 +24,17 @@ PIEZO ARRAY (per insole)
 
 INSOLE CONSTRUCTION
   1x   EVA Foam Sheet (6mm)               $3.00       $3.00
+       Cut to shoe size, piezos sandwiched inside
   1x   Thin cardboard or plastic sheet    $0.00       free
+       Rigidity layer above piezos
   --   Hot glue, electrical tape           $0.00       from shop
   --   Thin hookup wire (28-30 AWG)        $2.00       $2.00
 
 MONITOR (Arduino version)
   1x   Arduino Nano                        $3.00       $3.00
+       Clone from eBay/AliExpress works fine
   1x   SSD1306 OLED 128x64 (I2C)          $3.00       $3.00
+       0.96" display, optional but fun
   3x   LEDs (green, yellow, red)           $0.10 ea   $0.30
   3x   220 ohm resistors                  $0.05 ea   $0.15
   2x   10K resistors (voltage divider)    $0.05 ea   $0.10
@@ -62,14 +65,14 @@ COST SUMMARY
                                  ~$31 (Nano + HM-10)
   Efficiency test station:       ~$4 extra
 
+CLASSROOM SET (10 students)
+  10 insoles + monitors:         ~$310
+  Shared tools:                  ~$50
+  Total:                         ~$360
+
 ORDERING NOTES
   Piezos: buy in bulk (50-100), much cheaper per unit
   Arduino clones: $3 from AliExpress, order 4-6 weeks ahead
   LTC3588: hardest to find cheap - check Mouser/DigiKey
   Alternative: skip LTC3588, wire piezos through rectifiers
   directly to supercap (less efficient but simpler and cheaper)
-
-CLASSROOM SET (10 students)
-  10 insoles + monitors:         ~$310
-  Shared tools:                  ~$50
-  Total:                         ~$360
