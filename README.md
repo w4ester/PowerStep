@@ -87,3 +87,4 @@ The educational angle grew naturally. Kids immediately understand "walk to make 
 5. The iPhone comparison is the most effective teaching moment
 6. Building the insole is a great hands-on electronics project
 7. BLE beacons are the realistic application, not phone charging
+
